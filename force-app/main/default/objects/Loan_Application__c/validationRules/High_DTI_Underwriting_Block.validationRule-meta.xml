@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>High_DTI_Underwriting_Block</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+  OR(ISPICKVAL(Status__c, &quot;Approved&quot;), ISPICKVAL(Status__c, &quot;Disbursed&quot;)),
+  DTI_Ratio__c &gt; 0.60
+)</errorConditionFormula>
+    <errorMessage>Applications with a Debt-to-Income (DTI) Ratio exceeding 60% cannot be Approved or Disbursed.</errorMessage>
+</ValidationRule>

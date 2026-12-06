@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Min_Credit_Score_Check</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+  NOT(ISBLANK(Credit_Score__c)),
+  NOT(ISBLANK(Loan_Product__c)),
+  Credit_Score__c &lt; Loan_Product__r.Min_Credit_Score__c
+)</errorConditionFormula>
+    <errorDisplayField>Credit_Score__c</errorDisplayField>
+    <errorMessage>Applicant Credit Score is below the minimum credit score required for the selected Loan Product.</errorMessage>
+</ValidationRule>

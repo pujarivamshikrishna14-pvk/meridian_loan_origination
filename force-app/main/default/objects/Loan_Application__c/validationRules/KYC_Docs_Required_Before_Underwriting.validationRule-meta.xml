@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KYC_Docs_Required_Before_Underwriting</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+  OR(
+    ISPICKVAL(Status__c, &quot;Underwriting&quot;),
+    ISPICKVAL(Status__c, &quot;Pending Approval&quot;),
+    ISPICKVAL(Status__c, &quot;Approved&quot;),
+    ISPICKVAL(Status__c, &quot;Disbursed&quot;)
+  ),
+  Verified_Documents_Count__c &lt; 2
+)</errorConditionFormula>
+    <errorDisplayField>Status__c</errorDisplayField>
+    <errorMessage>At least 2 Applicant Documents must be Verified before moving the application to Underwriting or Approval.</errorMessage>
+</ValidationRule>
