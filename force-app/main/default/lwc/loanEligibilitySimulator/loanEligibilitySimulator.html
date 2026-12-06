@@ -1,0 +1,69 @@
+<template>
+    <lightning-card title="Meridian Loan Eligibility & EMI Simulator" icon-name="standard:currency">
+        <div class="slds-p-around_medium">
+            <template if:true={errorMessage}>
+                <div class="slds-notify slds-notify_alert slds-alert_warning slds-m-bottom_small" role="alert">
+                    <span>{errorMessage}</span>
+                </div>
+            </template>
+
+            <div class="slds-m-bottom_medium slds-text-align_center">
+                <span class={riskBadgeClass}>{riskStatusLabel}</span>
+            </div>
+
+            <div class="slds-grid slds-wrap slds-gutters_small slds-m-bottom_medium">
+                <div class="slds-col slds-size_1-of-3 slds-text-align_center">
+                    <div class="slds-box slds-box_x-small slds-theme_shade">
+                        <p class="slds-text-title_caps">Simulated EMI</p>
+                        <p class="slds-text-heading_small slds-m-top_xx-small">
+                            <lightning-formatted-number value={calculatedEmi} format-style="currency" currency-code="INR"></lightning-formatted-number>
+                        </p>
+                    </div>
+                </div>
+                <div class="slds-col slds-size_1-of-3 slds-text-align_center">
+                    <div class="slds-box slds-box_x-small slds-theme_shade">
+                        <p class="slds-text-title_caps">Projected DTI</p>
+                        <p class="slds-text-heading_small slds-m-top_xx-small">{projectedDtiPercent}%</p>
+                    </div>
+                </div>
+                <div class="slds-col slds-size_1-of-3 slds-text-align_center">
+                    <div class="slds-box slds-box_x-small slds-theme_shade">
+                        <p class="slds-text-title_caps">Max Eligible</p>
+                        <p class="slds-text-heading_small slds-m-top_xx-small">
+                            <lightning-formatted-number value={maxEligibleAmount} format-style="currency" currency-code="INR"></lightning-formatted-number>
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <lightning-slider
+                label="Simulated Loan Amount (INR)"
+                min="50000"
+                max="5000000"
+                step="25000"
+                value={loanAmount}
+                onchange={handleAmountChange}>
+            </lightning-slider>
+
+            <lightning-slider
+                class="slds-m-top_small"
+                label="Tenure (Months)"
+                min="6"
+                max="84"
+                step="6"
+                value={tenureMonths}
+                onchange={handleTenureChange}>
+            </lightning-slider>
+
+            <lightning-slider
+                class="slds-m-top_small"
+                label="Annual Interest Rate (%)"
+                min="8.0"
+                max="22.0"
+                step="0.25"
+                value={interestRate}
+                onchange={handleRateChange}>
+            </lightning-slider>
+        </div>
+    </lightning-card>
+</template>
