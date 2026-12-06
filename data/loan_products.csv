@@ -1,0 +1,6 @@
+Name,Product_Code__c,Interest_Rate__c,Max_Amount__c,Min_Credit_Score__c,Is_Active__c
+Meridian Prime Personal Loan,MNB-PL-01,10.50,1500000,750,true
+Meridian Express Salaried Loan,MNB-PL-02,11.75,1000000,700,true
+Meridian MSME Business Booster,MNB-BL-01,13.25,2500000,720,true
+Meridian Gold-Backed Personal Loan,MNB-GL-01,9.50,2000000,650,true
+Meridian Legacy Classic Loan,MNB-PL-99,14.50,500000,650,false
