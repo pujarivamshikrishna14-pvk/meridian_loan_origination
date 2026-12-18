@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+<customPermissions><enabled>true</enabled><name>Meridian_Sanction_Authority</name></customPermissions><hasActivationRequired>false</hasActivationRequired><label>Meridian Sanction Authority</label>
+</PermissionSet>

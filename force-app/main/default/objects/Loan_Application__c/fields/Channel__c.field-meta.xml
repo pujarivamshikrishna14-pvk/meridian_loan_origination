@@ -3,7 +3,7 @@
     <fullName>Channel__c</fullName>
     <label>Channel</label>
     <required>false</required>
-    <trackHistory>false</trackHistory>
+    <trackHistory>true</trackHistory>
     <trackTrending>false</trackTrending>
     <type>Picklist</type>
     <valueSet>

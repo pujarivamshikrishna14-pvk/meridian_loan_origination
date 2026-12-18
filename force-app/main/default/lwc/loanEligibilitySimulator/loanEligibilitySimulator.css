@@ -1,0 +1,4 @@
+.metrics { display:grid; grid-template-columns:repeat(auto-fit,minmax(95px,1fr)); gap:.5rem; margin-bottom:1rem; }
+.metrics div { padding:.75rem; background:#eef4f8; border-radius:.35rem; display:flex; flex-direction:column; gap:.3rem; }
+.metrics span { font-size:.75rem; color:#304b5f; }
+.metrics strong, .metrics lightning-formatted-number { font-weight:700; font-size:1rem; }

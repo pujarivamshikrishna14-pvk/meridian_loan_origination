@@ -1,0 +1,2 @@
+Intake_Reference__c,Applicant__c,Loan_Product__c,RecordTypeId,Requested_Amount__c,Tenure_Months__c,Monthly_Income__c,Existing_EMI__c,Channel__c,Status__c,Branch__c,Employer_Name__c,Employment_Tenure_Years__c
+MNB-IMPORT-DEMO-01,REPLACE_CONTACT_ID,REPLACE_PRODUCT_ID,REPLACE_SALARIED_RECORDTYPE_ID,300000,36,80000,2500,Bulk,Draft,Vizag Demo,Demo Systems,3

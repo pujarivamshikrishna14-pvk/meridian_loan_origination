@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>High_Value_Approval_Required</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(Requested_Amount__c&gt;=1000000,OR(ISPICKVAL(Status__c,"Approved"),ISPICKVAL(Status__c,"Disbursed")),NOT(High_Value_Sanctioned__c))</errorConditionFormula>
+    <errorMessage>Use the tiered sanction approval process for loans of INR 10 lakh and above.</errorMessage>
+</ValidationRule>

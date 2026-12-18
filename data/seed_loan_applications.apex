@@ -1,95 +1,37 @@
-// Fetch existing Contacts and Active Loan Products
-List<Contact> contacts = [SELECT Id, Name FROM Contact ORDER BY CreatedDate ASC LIMIT 15];
-List<Loan_Product__c> products = [SELECT Id, Name, Product_Code__c FROM Loan_Product__c WHERE Is_Active__c = true ORDER BY Product_Code__c ASC];
-
-// Fetch Salaried & Self-Employed RecordType IDs
-Map<String, Id> rtMap = new Map<String, Id>();
-for (RecordType rt : [SELECT Id, DeveloperName FROM RecordType WHERE SObjectType = 'Loan_Application__c']) {
-    rtMap.put(rt.DeveloperName, rt.Id);
+// Run only in a sandbox/developer demonstration org after the core deploy.
+// Idempotent: no real names, email, phone or identity numbers; no approval bypass.
+Loan_Product__c demoProduct = new Loan_Product__c(Name='Meridian Demo Flexible Loan',
+    Product_Code__c='MNB-DEMO-FLEX',Interest_Rate__c=10.5,Max_Amount__c=5000000,Min_Credit_Score__c=650,Is_Active__c=true);
+upsert demoProduct Product_Code__c;
+List<Contact> contacts=new List<Contact>();
+for(Integer i=1;i<=18;i++) contacts.add(new Contact(FirstName='Meridian Demo',LastName='Applicant '+i,Meridian_Demo_Key__c='MNB-DEMO-C'+i));
+upsert contacts Meridian_Demo_Key__c;
+Set<String> known=new Set<String>();
+for(Loan_Application__c app:[SELECT Intake_Reference__c FROM Loan_Application__c WHERE Intake_Reference__c LIKE 'MNB-DEMO-APP-%'])known.add(app.Intake_Reference__c);
+Map<String,Schema.RecordTypeInfo> types=Loan_Application__c.SObjectType.getDescribe().getRecordTypeInfosByDeveloperName();
+List<Loan_Application__c> newLoans=new List<Loan_Application__c>();
+for(Integer i=1;i<=18;i++) {
+    String ref='MNB-DEMO-APP-'+i;
+    if(known.contains(ref))continue;
+    Boolean salaried=Math.mod(i,2)==0;
+    newLoans.add(new Loan_Application__c(Intake_Reference__c=ref,Applicant__c=contacts[i-1].Id,Loan_Product__c=demoProduct.Id,
+        Requested_Amount__c=200000+i*150000,Tenure_Months__c=48,Monthly_Income__c=180000+i*5000,Existing_EMI__c=5000,
+        Credit_Score__c=700+Math.mod(i*7,100),PAN_Number__c='TESTA'+String.valueOf(1000+i)+'X',
+        Status__c='Draft',Channel__c=Math.mod(i,3)==0?'Bulk':'Branch',Branch__c=Math.mod(i,2)==0?'Vizag Demo':'Hyderabad Demo',
+        RecordTypeId=types.get(salaried?'Salaried':'Self_Employed').getRecordTypeId(),
+        Employer_Name__c=salaried?'Demo Systems':null,Employment_Tenure_Years__c=salaried?3:null,
+        Business_Name__c=salaried?null:'Demo Enterprise',Annual_Turnover__c=salaried?null:3000000));
 }
-
-Id salariedRtId = rtMap.get('Salaried');
-Id selfEmpRtId = rtMap.get('Self_Employed');
-
-List<String> statuses = new List<String>{'Draft', 'Document Verification', 'Underwriting', 'Pending Approval', 'Approved', 'Rejected', 'Disbursed'};
-List<String> channels = new List<String>{'Branch', 'Online', 'Bulk'};
-List<String> risks = new List<String>{'Low', 'Medium', 'High'};
-List<String> employers = new List<String>{'Infosys Ltd', 'TCS Digital', 'Wipro Technologies', 'HDFC Tech', 'Apollo Hospitals', 'Larsen & Toubro'};
-List<String> businesses = new List<String>{'Vizag Marine Exports', 'Coastal Logistics Hub', 'Surya Agro Traders', 'Deccan Precision Tools', 'Apex Retail Solutions'};
-
-List<Loan_Application__c> apps = new List<Loan_Application__c>();
-
-for (Integer i = 0; i < 30; i++) {
-    Boolean isSalaried = (Math.mod(i, 2) == 0);
-    Contact c = contacts[Math.mod(i, contacts.size())];
-    Loan_Product__c prod = products[Math.mod(i, products.size())];
-    
-    Decimal reqAmt = 250000 + (i * 50000);
-    Integer tenure = (Math.mod(i, 3) == 0) ? 24 : ((Math.mod(i, 3) == 1) ? 36 : 60);
-    Decimal income = isSalaried ? (65000 + (i * 4000)) : (110000 + (i * 6000));
-    Decimal existingEmi = (Math.mod(i, 4) == 0) ? 12000 : 5000;
-    Integer creditScore = 660 + Math.mod(i * 17, 180); // Ranges from 660 to 839
-    
-    String panSuffix = String.valueOf(1000 + i);
-    String pan = 'ABCDE' + panSuffix + 'F';
-    
-    Loan_Application__c app = new Loan_Application__c(
-        RecordTypeId = isSalaried ? salariedRtId : selfEmpRtId,
-        Applicant__c = c.Id,
-        Loan_Product__c = prod.Id,
-        Requested_Amount__c = reqAmt,
-        Tenure_Months__c = tenure,
-        Monthly_Income__c = income,
-        Existing_EMI__c = existingEmi,
-        Credit_Score__c = creditScore,
-        PAN_Number__c = pan,
-        Status__c = statuses[Math.mod(i, statuses.size())],
-        Channel__c = channels[Math.mod(i, channels.size())],
-        Risk_Tier__c = risks[Math.mod(i, risks.size())]
-    );
-    
-    if (isSalaried) {
-        app.Employer_Name__c = employers[Math.mod(i, employers.size())];
-        app.Employment_Tenure_Years__c = 2.5 + Math.mod(i, 8);
-    } else {
-        app.Business_Name__c = businesses[Math.mod(i, businesses.size())];
-        app.GSTIN__c = '37AABCU9603R1Z' + String.valueOf(Math.mod(i, 9));
-        app.Annual_Turnover__c = income * 14;
-    }
-    
-    apps.add(app);
+if(!newLoans.isEmpty())insert newLoans;
+Set<Id> ids=new Map<Id,Loan_Application__c>(newLoans).keySet();
+List<Applicant_Document__c> verify=new List<Applicant_Document__c>();
+Set<Id> review=new Set<Id>();
+for(Loan_Application__c app:newLoans)if(app.Requested_Amount__c<=1700000)review.add(app.Id);
+for(Applicant_Document__c doc:[SELECT Id,Loan_Application__c,Verification_Status__c FROM Applicant_Document__c WHERE Loan_Application__c IN :review]){
+    doc.Verification_Status__c='Verified';verify.add(doc);
 }
-
-insert apps;
-
-// Add sample Applicant Documents & Collateral Assets for the first 15 applications
-List<Applicant_Document__c> docs = new List<Applicant_Document__c>();
-List<Collateral_Asset__c> cols = new List<Collateral_Asset__c>();
-
-for (Integer i = 0; i < 15; i++) {
-    docs.add(new Applicant_Document__c(
-        Loan_Application__c = apps[i].Id,
-        Document_Type__c = 'PAN',
-        Verification_Status__c = 'Verified',
-        Remarks__c = 'NSDL PAN verified'
-    ));
-    docs.add(new Applicant_Document__c(
-        Loan_Application__c = apps[i].Id,
-        Document_Type__c = 'Bank Statement',
-        Verification_Status__c = (Math.mod(i, 2) == 0) ? 'Verified' : 'Pending',
-        Remarks__c = '6-month statement uploaded'
-    ));
-    
-    if (Math.mod(i, 2) == 0) {
-        cols.add(new Collateral_Asset__c(
-            Loan_Application__c = apps[i].Id,
-            Asset_Type__c = 'Fixed Deposit',
-            Valuation_Amount__c = 500000 + (i * 25000),
-            Verification_Date__c = Date.today().addDays(-5)
-        ));
-    }
-}
-
-insert docs;
-insert cols;
-System.debug('Successfully inserted 30 Loan Applications, 30 Documents, and 8 Collateral Assets!');
+if(!verify.isEmpty())update verify;
+List<Loan_Application__c> updates=[SELECT Id,KYC_Complete__c FROM Loan_Application__c WHERE Id IN :review AND KYC_Complete__c=true];
+for(Loan_Application__c app:updates)app.Status__c='Underwriting';
+if(!updates.isEmpty())update updates;
+System.debug('New demo applications: '+newLoans.size()+'; moved to underwriting: '+updates.size()+'. Repeat execution inserts no new application.');

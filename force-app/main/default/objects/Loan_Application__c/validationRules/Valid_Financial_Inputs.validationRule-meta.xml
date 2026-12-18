@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Valid_Financial_Inputs</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(NOT($Permission.Meridian_Validation_Bypass), OR(AND(NOT(ISBLANK(Requested_Amount__c)),Requested_Amount__c&lt;=0),AND(NOT(ISBLANK(Monthly_Income__c)),Monthly_Income__c&lt;=0),AND(NOT(ISBLANK(Existing_EMI__c)),Existing_EMI__c&lt;0),AND(NOT(ISBLANK(Agreed_Interest_Rate__c)),OR(Agreed_Interest_Rate__c&lt;0,Agreed_Interest_Rate__c&gt;1)),AND(NOT(ISBLANK(Credit_Score__c)),OR(Credit_Score__c&lt;300,Credit_Score__c&gt;900))))</errorConditionFormula>
+    <errorMessage>Enter positive amounts and income, nonnegative existing EMI, a valid interest rate, and a credit score from 300 to 900.</errorMessage>
+</ValidationRule>

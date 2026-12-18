@@ -65,7 +65,7 @@
     <formulas>
         <name>varDTIRatio</name>
         <dataType>Number</dataType>
-        <expression>IF({!$Record.Monthly_Income__c} &gt; 0, {!$Record.Existing_EMI__c} / {!$Record.Monthly_Income__c}, 0)</expression>
+        <expression>IF({!$Record.Monthly_Income__c} &gt; 0, BLANKVALUE({!$Record.Existing_EMI__c}, 0) / {!$Record.Monthly_Income__c}, 1)</expression>
         <scale>2</scale>
     </formulas>
     <interviewLabel>Auto Assign Loan Risk Tier {!$Flow.CurrentDateTime}</interviewLabel>

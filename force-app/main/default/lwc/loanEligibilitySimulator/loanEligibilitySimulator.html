@@ -1,69 +1,21 @@
 <template>
-    <lightning-card title="Meridian Loan Eligibility & EMI Simulator" icon-name="standard:currency">
+    <lightning-card title="Loan EMI Simulator" icon-name="standard:currency">
         <div class="slds-p-around_medium">
-            <template if:true={errorMessage}>
-                <div class="slds-notify slds-notify_alert slds-alert_warning slds-m-bottom_small" role="alert">
-                    <span>{errorMessage}</span>
+            <template lwc:if={isLoading}><lightning-spinner alternative-text="Loading application"></lightning-spinner></template>
+            <template lwc:elseif={errorMessage}><p role="alert" class="slds-text-color_error">{errorMessage}</p></template>
+            <template lwc:else>
+                <template lwc:if={missingData}><p class="slds-m-bottom_small">Enter the missing terms below. Income and credit details are never invented.</p></template>
+                <div class="metrics">
+                    <div><span>Monthly EMI</span><lightning-formatted-number value={calculatedEmi} format-style="decimal" maximum-fraction-digits="2"></lightning-formatted-number></div>
+                    <div><span>Projected DTI</span><strong>{projectedDtiPercent}</strong></div>
+                    <div><span>Indicative capacity</span><lightning-formatted-number value={maxEligibleAmount} maximum-fraction-digits="0"></lightning-formatted-number></div>
                 </div>
+                <lightning-slider label="Loan amount (INR policy units)" min="50000" max="5000000" step="1000" value={loanAmount} onchange={handleAmountChange}></lightning-slider>
+                <lightning-slider label="Tenure in months" min="6" max="84" step="1" value={tenureMonths} onchange={handleTenureChange}></lightning-slider>
+                <lightning-slider label="Annual interest rate (%)" min="0" max="30" step="0.05" value={interestRate} onchange={handleRateChange}></lightning-slider>
+                <p class="slds-m-vertical_small">{risk}. Estimates are not a sanction decision.</p>
+                <lightning-button label="Save loan terms" variant="brand" disabled={disableSave} onclick={saveTerms}></lightning-button>
             </template>
-
-            <div class="slds-m-bottom_medium slds-text-align_center">
-                <span class={riskBadgeClass}>{riskStatusLabel}</span>
-            </div>
-
-            <div class="slds-grid slds-wrap slds-gutters_small slds-m-bottom_medium">
-                <div class="slds-col slds-size_1-of-3 slds-text-align_center">
-                    <div class="slds-box slds-box_x-small slds-theme_shade">
-                        <p class="slds-text-title_caps">Simulated EMI</p>
-                        <p class="slds-text-heading_small slds-m-top_xx-small">
-                            <lightning-formatted-number value={calculatedEmi} format-style="currency" currency-code="INR"></lightning-formatted-number>
-                        </p>
-                    </div>
-                </div>
-                <div class="slds-col slds-size_1-of-3 slds-text-align_center">
-                    <div class="slds-box slds-box_x-small slds-theme_shade">
-                        <p class="slds-text-title_caps">Projected DTI</p>
-                        <p class="slds-text-heading_small slds-m-top_xx-small">{projectedDtiPercent}%</p>
-                    </div>
-                </div>
-                <div class="slds-col slds-size_1-of-3 slds-text-align_center">
-                    <div class="slds-box slds-box_x-small slds-theme_shade">
-                        <p class="slds-text-title_caps">Max Eligible</p>
-                        <p class="slds-text-heading_small slds-m-top_xx-small">
-                            <lightning-formatted-number value={maxEligibleAmount} format-style="currency" currency-code="INR"></lightning-formatted-number>
-                        </p>
-                    </div>
-                </div>
-            </div>
-
-            <lightning-slider
-                label="Simulated Loan Amount (INR)"
-                min="50000"
-                max="5000000"
-                step="25000"
-                value={loanAmount}
-                onchange={handleAmountChange}>
-            </lightning-slider>
-
-            <lightning-slider
-                class="slds-m-top_small"
-                label="Tenure (Months)"
-                min="6"
-                max="84"
-                step="6"
-                value={tenureMonths}
-                onchange={handleTenureChange}>
-            </lightning-slider>
-
-            <lightning-slider
-                class="slds-m-top_small"
-                label="Annual Interest Rate (%)"
-                min="8.0"
-                max="22.0"
-                step="0.25"
-                value={interestRate}
-                onchange={handleRateChange}>
-            </lightning-slider>
         </div>
     </lightning-card>
 </template>

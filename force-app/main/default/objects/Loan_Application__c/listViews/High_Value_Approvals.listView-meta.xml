@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>High_Value_Approvals</fullName><columns>NAME</columns><columns>Applicant__c</columns><columns>Branch__c</columns><columns>Requested_Amount__c</columns><columns>Channel__c</columns><columns>Status__c</columns><filterScope>Everything</filterScope><filters><field>Requested_Amount__c</field><operation>greaterOrEqual</operation><value>1000000</value></filters><label>High Value Loans</label>
+</ListView>

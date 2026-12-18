@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ApprovalProcess xmlns="http://soap.sforce.com/2006/04/metadata">
+    <active>true</active><allowRecall>false</allowRecall>
+    <allowedSubmitters><type>owner</type></allowedSubmitters>
+    <approvalPageFields><field>Name</field><field>Owner</field><field>Applicant__c</field><field>Requested_Amount__c</field><field>Credit_Score__c</field><field>Estimated_EMI__c</field></approvalPageFields>
+    <approvalStep><allowDelegate>false</allowDelegate><assignedApprover><approver><type>userHierarchyField</type></approver></assignedApprover><label>Branch Manager Review</label><name>Branch_Manager_Review</name></approvalStep>
+    <approvalStep><allowDelegate>false</allowDelegate><assignedApprover><approver><name>Meridian_Credit_Review</name><type>queue</type></approver><whenMultipleApprovers>FirstResponse</whenMultipleApprovers></assignedApprover><entryCriteria><criteriaItems><field>Loan_Application__c.Requested_Amount__c</field><operation>greaterOrEqual</operation><value>2500000</value></criteriaItems></entryCriteria><label>Credit Head Review</label><name>Credit_Head_Review</name><rejectBehavior><type>RejectRequest</type></rejectBehavior></approvalStep>
+    <enableMobileDeviceAccess>false</enableMobileDeviceAccess><entryCriteria><formula>AND(ISPICKVAL(Status__c,"Underwriting"),Requested_Amount__c&gt;=1000000,KYC_Complete__c,NOT(ISBLANK(Credit_Score__c)),Credit_Score__c&gt;=Loan_Product__r.Min_Credit_Score__c,Monthly_Income__c&gt;0,(Existing_EMI__c+Estimated_EMI__c)/Monthly_Income__c&lt;=0.60)</formula></entryCriteria>
+    <finalApprovalActions><action><name>Meridian_Set_Approved</name><type>FieldUpdate</type></action><action><name>Meridian_Mark_Sanctioned</name><type>FieldUpdate</type></action></finalApprovalActions>
+    <finalApprovalRecordLock>false</finalApprovalRecordLock><finalRejectionActions><action><name>Meridian_Set_Rejected</name><type>FieldUpdate</type></action></finalRejectionActions><finalRejectionRecordLock>false</finalRejectionRecordLock>
+    <initialSubmissionActions><action><name>Meridian_Set_Pending</name><type>FieldUpdate</type></action></initialSubmissionActions><label>Meridian Tiered Sanction V2</label><nextAutomatedApprover><useApproverFieldOfRecordOwner>true</useApproverFieldOfRecordOwner><userHierarchyField>Manager</userHierarchyField></nextAutomatedApprover><processOrder>1</processOrder><recordEditability>AdminOnly</recordEditability><showApprovalHistory>true</showApprovalHistory>
+</ApprovalProcess>

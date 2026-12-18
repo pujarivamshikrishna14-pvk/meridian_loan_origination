@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata"><fullName>Protect_Online_Inquiry</fullName><active>true</active><errorConditionFormula>AND(NOT(ISNEW()),NOT(ISBLANK(PRIORVALUE(Source_Lead__c))),OR(ISCHANGED(Source_Lead__c),ISCHANGED(Channel__c)))</errorConditionFormula><errorMessage>A linked online inquiry cannot be replaced or reassigned to another channel.</errorMessage></ValidationRule>

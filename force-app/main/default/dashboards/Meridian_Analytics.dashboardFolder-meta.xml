@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<DashboardFolder xmlns="http://soap.sforce.com/2006/04/metadata">
+<accessType>Shared</accessType><folderShares><accessLevel>View</accessLevel><sharedTo>Meridian_Credit_Head</sharedTo><sharedToType>Role</sharedToType></folderShares><folderShares><accessLevel>View</accessLevel><sharedTo>Meridian_Branch_Manager</sharedTo><sharedToType>Role</sharedToType></folderShares><folderShares><accessLevel>View</accessLevel><sharedTo>Credit_Underwriter</sharedTo><sharedToType>Role</sharedToType></folderShares><folderShares><accessLevel>View</accessLevel><sharedTo>Meridian_Loan_Officer</sharedTo><sharedToType>Role</sharedToType></folderShares><name>Meridian Analytics</name>
+</DashboardFolder>

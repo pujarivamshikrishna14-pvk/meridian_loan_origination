@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Sanction_Authority</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(ISCHANGED(Status__c),OR(ISPICKVAL(Status__c,"Approved"),ISPICKVAL(Status__c,"Disbursed")),NOT($Permission.Meridian_Sanction_Authority))</errorConditionFormula>
+    <errorMessage>Only authorized sanction officers may manually approve or disburse.</errorMessage>
+</ValidationRule>

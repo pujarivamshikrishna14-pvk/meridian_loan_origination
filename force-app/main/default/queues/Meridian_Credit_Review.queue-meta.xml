@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Queue xmlns="http://soap.sforce.com/2006/04/metadata">
+    <doesSendEmailToMembers>false</doesSendEmailToMembers>
+    <name>Meridian Credit Head Review</name>
+    <queueMembers><roles><role>Meridian_Credit_Head</role></roles></queueMembers>
+    <queueSobject><sobjectType>Loan_Application__c</sobjectType></queueSobject>
+</Queue>

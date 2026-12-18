@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Workflow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fieldUpdates>
+        <fullName>Meridian_Set_Approved</fullName><field>Status__c</field><literalValue>Approved</literalValue><name>Meridian Set Approved</name><notifyAssignee>false</notifyAssignee><operation>Literal</operation><protected>false</protected><reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Meridian_Set_Rejected</fullName><field>Status__c</field><literalValue>Rejected</literalValue><name>Meridian Set Rejected</name><notifyAssignee>false</notifyAssignee><operation>Literal</operation><protected>false</protected><reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Meridian_Set_Pending</fullName><field>Status__c</field><literalValue>Pending Approval</literalValue><name>Meridian Set Pending</name><notifyAssignee>false</notifyAssignee><operation>Literal</operation><protected>false</protected><reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Meridian_Mark_Sanctioned</fullName><field>High_Value_Sanctioned__c</field><literalValue>true</literalValue><name>Meridian Mark Sanctioned</name><notifyAssignee>false</notifyAssignee><operation>Literal</operation><protected>false</protected><reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+</Workflow>

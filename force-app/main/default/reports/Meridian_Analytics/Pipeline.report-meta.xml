@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Report xmlns="http://soap.sforce.com/2006/04/metadata">
+<columns><field>Loan_Application__c$Name</field></columns><columns><field>Loan_Application__c$Branch__c</field></columns><columns><field>Loan_Application__c$Channel__c</field></columns><columns><field>Loan_Application__c$Requested_Amount__c</field></columns><format>Summary</format><groupingsDown><dateGranularity>None</dateGranularity><field>Loan_Application__c$Status__c</field><sortOrder>Asc</sortOrder></groupingsDown><name>Loan Pipeline by Status</name><reportType>Meridian_Loan_Applications__c</reportType><scope>organization</scope><showDetails>true</showDetails><showGrandTotal>true</showGrandTotal><showSubTotals>true</showSubTotals><timeFrameFilter><dateColumn>Loan_Application__c$CreatedDate</dateColumn><interval>INTERVAL_CUSTOM</interval></timeFrameFilter>
+</Report>

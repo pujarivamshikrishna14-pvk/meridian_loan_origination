@@ -1,93 +1,65 @@
 import { LightningElement, api, wire } from 'lwc';
 import getApplicationFinancials from '@salesforce/apex/LoanEligibilityController.getApplicationFinancials';
+import { updateRecord } from 'lightning/uiRecordApi';
+import { refreshApex } from '@salesforce/apex';
+import { ShowToastEvent } from 'lightning/platformShowToastEvent';
 
 export default class LoanEligibilitySimulator extends LightningElement {
     @api recordId;
-
-    loanAmount = 500000;
-    tenureMonths = 36;
-    interestRate = 11.5;
-    monthlyIncome = 75000;
-    existingEmi = 5000;
-    creditScore = 750;
-    errorMessage;
-
+    loanAmount; tenureMonths; interestRate; monthlyIncome; existingEmi; maxDti; risk;
+    errorMessage; isLoading = true; isSaving = false; wiredResult;
     @wire(getApplicationFinancials, { recordId: '$recordId' })
-    wiredFinancials({ error, data }) {
+    wiredFinancials(result) {
+        this.wiredResult = result;
+        const { data, error } = result;
         if (data) {
             this.loanAmount = data.requestedAmount;
             this.tenureMonths = data.tenureMonths;
             this.interestRate = data.interestRate;
             this.monthlyIncome = data.monthlyIncome;
             this.existingEmi = data.existingEmi;
-            this.creditScore = data.creditScore;
+            this.maxDti = data.maxDtiPercent;
+            this.risk = data.indicativeRisk;
+            this.isLoading = false;
             this.errorMessage = undefined;
         } else if (error) {
-            this.errorMessage = error.body ? error.body.message : 'Unable to load application financials.';
+            this.isLoading = false;
+            this.errorMessage = 'Application financials are unavailable or restricted.';
         }
     }
-
-    handleAmountChange(event) {
-        this.loanAmount = Number(event.target.value);
-    }
-
-    handleTenureChange(event) {
-        this.tenureMonths = Number(event.target.value);
-    }
-
-    handleRateChange(event) {
-        this.interestRate = Number(event.target.value);
-    }
-
-    get monthlyRate() {
-        return this.interestRate / 12 / 100;
-    }
-
+    handleAmountChange(e) { this.loanAmount = Number(e.target.value); }
+    handleTenureChange(e) { this.tenureMonths = Number(e.target.value); }
+    handleRateChange(e) { this.interestRate = Number(e.target.value); }
+    get missingData() { return this.loanAmount == null || this.tenureMonths == null || this.interestRate == null; }
+    get disableSave() { return this.isSaving || this.isLoading || !!this.errorMessage || this.missingData || this.loanAmount <= 0 || this.tenureMonths < 6 || this.tenureMonths > 84 || this.interestRate < 0; }
     get calculatedEmi() {
-        const p = this.loanAmount;
-        const r = this.monthlyRate;
-        const n = this.tenureMonths;
-        if (!p || !n) return 0;
-        if (r === 0) return Math.round(p / n);
-        const factor = Math.pow(1 + r, n);
-        return Math.round((p * r * factor) / (factor - 1));
+        if (this.missingData || this.tenureMonths <= 0) return null;
+        const r = this.interestRate / 1200, n = this.tenureMonths, p = this.loanAmount;
+        const f = Math.pow(1 + r, n);
+        return r === 0 ? p / n : p * r * f / (f - 1);
     }
-
     get projectedDtiPercent() {
-        if (!this.monthlyIncome || this.monthlyIncome <= 0) return 0;
-        const totalObligations = Number(this.existingEmi) + Number(this.calculatedEmi);
-        return ((totalObligations / this.monthlyIncome) * 100).toFixed(1);
+        if (!(this.monthlyIncome > 0) || this.existingEmi == null || this.calculatedEmi == null) return 'Unavailable';
+        return ((this.existingEmi + this.calculatedEmi) * 100 / this.monthlyIncome).toFixed(1) + '%';
     }
-
     get maxEligibleAmount() {
-        if (!this.monthlyIncome || this.monthlyIncome <= 0) return 0;
-        const maxPermissibleEmi = Math.max(0, (this.monthlyIncome * 0.50) - Number(this.existingEmi));
-        const r = this.monthlyRate;
-        const n = this.tenureMonths;
-        if (r === 0) return Math.round(maxPermissibleEmi * n);
-        const factor = Math.pow(1 + r, n);
-        return Math.round((maxPermissibleEmi * (factor - 1)) / (r * factor));
+        if (!(this.monthlyIncome > 0) || this.existingEmi == null || this.missingData || this.maxDti == null) return null;
+        const available = Math.max(0, this.monthlyIncome * this.maxDti / 100 - this.existingEmi);
+        const r = this.interestRate / 1200, n = this.tenureMonths, f = Math.pow(1 + r,n);
+        return r === 0 ? available * n : available * (f - 1) / (r * f);
     }
-
-    get riskStatusLabel() {
-        const dti = Number(this.projectedDtiPercent);
-        if (this.creditScore >= 750 && dti <= 35) {
-            return 'LOW RISK — Pre-Qualified';
-        }
-        if (this.creditScore >= 680 && dti <= 50) {
-            return 'MEDIUM RISK — Standard Underwriting';
-        }
-        return 'HIGH RISK — Exceeds Policy Thresholds';
-    }
-
-    get riskBadgeClass() {
-        const dti = Number(this.projectedDtiPercent);
-        if (this.creditScore >= 750 && dti <= 35) {
-            return 'slds-badge slds-theme_success';
-        }
-        if (this.creditScore >= 680 && dti <= 50) {
-            return 'slds-badge slds-theme_warning';
-        }
-        return 'slds-badge slds-theme_error';
+    get showInputs() { return !this.isLoading && !this.errorMessage; }
+    async saveTerms() {
+        this.isSaving = true;
+        try {
+            await updateRecord({ fields: {
+                Id: this.recordId, Requested_Amount__c: this.loanAmount, Tenure_Months__c: this.tenureMonths,
+                Agreed_Interest_Rate__c: this.interestRate
+            }});
+            await refreshApex(this.wiredResult);
+            this.dispatchEvent(new ShowToastEvent({title:'Draft terms saved',message:'Loan terms updated. Sanction is a separate review.',variant:'success'}));
+        } catch(error) {
+            this.dispatchEvent(new ShowToastEvent({title:'Unable to save terms',message:error?.body?.message || 'Check permissions and loan stage.',variant:'error'}));
+        } finally { this.isSaving = false; }
     }
 }

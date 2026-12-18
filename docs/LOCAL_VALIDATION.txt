@@ -1,0 +1,14 @@
+Checked 195 XML files; 0 error(s).
+Local structural checks passed. Salesforce compilation and Apex execution still require an authenticated org.
+Apex grammar parsed 21 files; issues 0
+LWC compiler processed 8 files
+SDR resolved 98 components
+MDAPI conversion completed /tmp/meridian-check/mdapi/meridian
+package 173 80
+converted /tmp/meridian-check/manifests/package
+analytics 13 13
+converted /tmp/meridian-check/manifests/analytics
+optional-config 5 5
+converted /tmp/meridian-check/manifests/optional-config
+all 191 98
+converted /tmp/meridian-check/manifests/all

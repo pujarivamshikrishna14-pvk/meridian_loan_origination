@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Package xmlns="http://soap.sforce.com/2006/04/metadata">
+    <types>
+        <members>Meridian_Analytics/Meridian_Lending</members>
+        <name>Dashboard</name>
+    </types>
+    <types>
+        <members>Meridian_Analytics</members>
+        <name>DashboardFolder</name>
+    </types>
+    <types>
+        <members>Meridian_Analytics/Branch_Decisions</members>
+        <members>Meridian_Analytics/Channels</members>
+        <members>Meridian_Analytics/High_Value</members>
+        <members>Meridian_Analytics/KYC_Exceptions</members>
+        <members>Meridian_Analytics/Overdue</members>
+        <members>Meridian_Analytics/Pipeline</members>
+        <members>Meridian_Analytics/Risk</members>
+        <members>Meridian_Analytics/Size_Buckets</members>
+        <name>Report</name>
+    </types>
+    <types>
+        <members>Meridian_Analytics</members>
+        <name>ReportFolder</name>
+    </types>
+    <types>
+        <members>Meridian_Loan_Applications</members>
+        <members>Meridian_Repayments</members>
+        <name>ReportType</name>
+    </types>
+    <version>68.0</version>
+</Package>

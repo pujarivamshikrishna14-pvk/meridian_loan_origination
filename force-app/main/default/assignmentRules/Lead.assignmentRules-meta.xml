@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AssignmentRules xmlns="http://soap.sforce.com/2006/04/metadata">
+    <assignmentRule>
+        <fullName>Meridian_Online_Inquiry_Routing</fullName><active>false</active>
+        <ruleEntry><assignedTo>Meridian_Underwriting</assignedTo><assignedToType>Queue</assignedToType>
+            <criteriaItems><field>Lead.Meridian_Inquiry__c</field><operation>equals</operation><value>true</value></criteriaItems>
+        </ruleEntry>
+    </assignmentRule>
+</AssignmentRules>

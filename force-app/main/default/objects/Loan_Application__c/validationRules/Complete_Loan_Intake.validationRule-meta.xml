@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Complete_Loan_Intake</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(NOT($Permission.Meridian_Validation_Bypass), AND(OR(ISPICKVAL(Status__c,"Underwriting"),ISPICKVAL(Status__c,"Pending Approval"),ISPICKVAL(Status__c,"Approved"),ISPICKVAL(Status__c,"Disbursed")),OR(ISBLANK(Applicant__c),ISBLANK(Loan_Product__c),NOT(Loan_Product__r.Is_Active__c),ISBLANK(TEXT(Channel__c)),ISBLANK(Branch__c),ISBLANK(Requested_Amount__c),Requested_Amount__c&lt;=0,ISBLANK(Monthly_Income__c),Monthly_Income__c&lt;=0,ISBLANK(Existing_EMI__c),Existing_EMI__c&lt;0,ISBLANK(Tenure_Months__c),ISBLANK(PAN_Number__c))))</errorConditionFormula>
+    <errorMessage>Provide applicant, active product, channel, branch, amount, income, existing EMI, tenure, and PAN before underwriting.</errorMessage>
+</ValidationRule>

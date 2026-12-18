@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSetGroup xmlns="http://soap.sforce.com/2006/04/metadata">
+<description>Branch intake and restricted operational data access</description><hasActivationRequired>false</hasActivationRequired><label>Meridian Officer Group</label><permissionSets>Meridian_Loan_Officer</permissionSets><status>Updated</status>
+</PermissionSetGroup>

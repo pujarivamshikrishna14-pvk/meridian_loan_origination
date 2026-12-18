@@ -1,0 +1,20 @@
+<template>
+    <lightning-card title="Meridian lending pipeline" icon-name="standard:dashboard">
+        <lightning-button slot="actions" label="Refresh" onclick={refresh}></lightning-button>
+        <div class="slds-p-around_medium">
+            <template lwc:if={loading}><lightning-spinner alternative-text="Loading dashboard"></lightning-spinner></template>
+            <template lwc:elseif={error}><p role="alert">{error}</p></template>
+            <template lwc:elseif={data}>
+                <div class="kpis"><div><span>Applications</span><strong>{data.total}</strong></div><div><span>Pending KYC</span><strong>{data.pendingKyc}</strong></div><div><span>Overdue installments</span><strong>{data.overdue}</strong></div></div>
+                <h3>Pipeline by status</h3>
+                <template for:each={statuses} for:item="row"><div key={row.label} class="line"><span>{row.label}</span><strong>{row.count}</strong><div class="track"><div class="bar" style={row.style}></div></div></div></template>
+                <h3>Applications by channel</h3>
+                <template for:each={data.channels} for:item="row"><div key={row.label} class="line"><span>{row.label}</span><strong>{row.count}</strong></div></template>
+                <h3>Loan size buckets</h3>
+                <template for:each={data.sizes} for:item="row"><div key={row.label} class="line"><span>{row.label}</span><strong>{row.count}</strong></div></template>
+                <h3>Branch approval rate (decided cases)</h3>
+                <template for:each={branches} for:item="row"><div key={row.label} class="line"><span>{row.label}</span><strong>{row.displayRate}</strong></div></template>
+            </template>
+        </div>
+    </lightning-card>
+</template>

@@ -3,7 +3,7 @@
     <fullName>Risk_Tier__c</fullName>
     <label>Risk Tier</label>
     <required>false</required>
-    <trackHistory>false</trackHistory>
+    <trackHistory>true</trackHistory>
     <trackTrending>false</trackTrending>
     <type>Picklist</type>
     <valueSet>

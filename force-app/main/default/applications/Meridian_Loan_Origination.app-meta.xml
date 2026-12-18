@@ -1,5 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <CustomApplication xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionOverrides>
+        <actionName>Tab</actionName>
+        <content>Meridian_Lending_Home</content>
+        <formFactor>Large</formFactor>
+        <skipRecordTypeSelect>false</skipRecordTypeSelect>
+        <type>Flexipage</type>
+        <pageOrSobjectType>standard-home</pageOrSobjectType>
+    </actionOverrides>
     <brand>
         <headerColor>#0070D2</headerColor>
         <shouldOverrideOrgTheme>false</shouldOverrideOrgTheme>
@@ -16,9 +24,11 @@
     <tabs>standard-home</tabs>
     <tabs>Loan_Application__c</tabs>
     <tabs>standard-Contact</tabs>
+    <tabs>standard-Lead</tabs>
     <tabs>Loan_Product__c</tabs>
     <tabs>Applicant_Document__c</tabs>
     <tabs>Collateral_Asset__c</tabs>
+    <tabs>Co_Applicant__c</tabs>
     <tabs>Repayment_Schedule__c</tabs>
     <tabs>standard-report</tabs>
     <tabs>standard-Dashboard</tabs>
